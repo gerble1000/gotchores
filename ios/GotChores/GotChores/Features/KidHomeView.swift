@@ -4,7 +4,7 @@ struct KidHomeView: View {
     @ObservedObject var session = GotChoresSession.shared
     @Binding var navigationRoute: AppRoute
     
-    @State private var selectedTab: Int = 0
+    @State private var selectedTab: Int = GotChoresSession.shared.screenshotTab ?? 0
     @State private var chores: [ChoreItem] = [
         ChoreItem(id: "1", choreId: 101, assignmentId: 1, title: "Make Bed", description: "Straighten sheets and arrange pillows", icon: "🛏️", rewardPoints: 20, dueDate: "Today", dueTime: "10:00", proofRequired: false, isOptional: false, assignmentStatus: "assigned", completedAt: nil),
         ChoreItem(id: "2", choreId: 102, assignmentId: 2, title: "Clean Bedroom Floor", description: "Put all toys in the storage bin", icon: "🧹", rewardPoints: 50, dueDate: "Today", dueTime: "18:00", proofRequired: true, isOptional: false, assignmentStatus: "assigned", completedAt: nil),
@@ -80,6 +80,7 @@ struct KidHomeView: View {
                     }
                 }
             }
+            .screenshotStackNavigation()
             .tabItem {
                 Label("Missions", systemImage: "checkmark.circle.fill")
             }
@@ -112,10 +113,17 @@ struct KidHomeView: View {
                 .navigationTitle("Rewards Store")
                 .navigationBarTitleDisplayMode(.inline)
             }
+            .screenshotStackNavigation()
             .tabItem {
                 Label("Rewards", systemImage: "gift.fill")
             }
             .tag(1)
+        }
+        .screenshotPhoneTabs()
+        .onAppear {
+            if let tab = GotChoresSession.shared.screenshotTab {
+                selectedTab = tab
+            }
         }
         .overlay(
             Group {

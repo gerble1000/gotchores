@@ -17,7 +17,7 @@ struct OnboardingView: View {
                 Spacer()
                 
                 VStack(spacing: 12) {
-                    Image("wordmark")
+                    Image("GotChoresWordmark")
                         .resizable()
                         .scaledToFit()
                         .frame(maxHeight: 120)

@@ -1,0 +1,36 @@
+name: Capture App Store screenshots
+
+# Runs on this branch only. It does not archive the app or upload to TestFlight.
+# PNG-only commits are ignored so publishing the captures does not start another runner.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cursor/appstore-screenshots
+    paths-ignore:
+      - 'appstore-screenshots/**'
+
+concurrency:
+  group: appstore-screenshots-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    name: Simulator screenshots
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Capture screenshots on iOS simulators
+        run: bash scripts/capture-appstore-screenshots.sh
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appstore-screenshots
+          path: appstore-screenshots
+          if-no-files-found: ignore
+          retention-days: 14

@@ -4,7 +4,7 @@ struct ParentHomeView: View {
     @ObservedObject var session = GotChoresSession.shared
     @Binding var navigationRoute: AppRoute
     
-    @State private var selectedTab: Int = 0
+    @State private var selectedTab: Int = GotChoresSession.shared.screenshotTab ?? 0
     @State private var kids: [ChildDto] = [
         ChildDto(id: 1, name: "Alex", username: "alex", role: "kid", avatar: "🧒"),
         ChildDto(id: 2, name: "Emma", username: "emma", role: "kid", avatar: "👧")
@@ -109,6 +109,7 @@ struct ParentHomeView: View {
                 .navigationTitle("Parent Hub")
                 .navigationBarTitleDisplayMode(.inline)
             }
+            .screenshotStackNavigation()
             .tabItem {
                 Label("Command", systemImage: "shield.fill")
             }
@@ -161,10 +162,17 @@ struct ParentHomeView: View {
                 .navigationTitle("Pair Device")
                 .navigationBarTitleDisplayMode(.inline)
             }
+            .screenshotStackNavigation()
             .tabItem {
                 Label("Pairing", systemImage: "qrcode")
             }
             .tag(1)
+        }
+        .screenshotPhoneTabs()
+        .onAppear {
+            if let tab = GotChoresSession.shared.screenshotTab {
+                selectedTab = tab
+            }
         }
     }
     
