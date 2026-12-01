@@ -1,8 +1,14 @@
 name: Capture App Store screenshots
 
-# Manual only. Pushing this workflow does not archive the app or upload to TestFlight.
+# Runs on this branch only. It does not archive the app or upload to TestFlight.
+# PNG-only commits are ignored so publishing the captures does not start another runner.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - cursor/appstore-screenshots
+    paths-ignore:
+      - 'appstore-screenshots/**'
 
 concurrency:
   group: appstore-screenshots-${{ github.ref }}
